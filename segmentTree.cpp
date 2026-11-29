@@ -32,3 +32,18 @@ void SegmentTree::update(int v, int tl, int tr, int pos, int newVal) {
     else update(v * 2 + 2, tm + 1, tr, pos, newVal);
     tree[v] = merge(tree[v * 2 + 1], tree[v * 2 + 2]);
 }
+
+SegmentTree::SegmentTree(std::vector<int> a) {
+    n = a.size();
+    if (n == 0) return;
+    tree.assign(4 * n, 0);
+    build(a, 0, 0, n - 1);
+}
+
+int SegmentTree::sumQuery(int l, int r) const {
+    return sum(0, 0, n - 1, l, r);
+}
+
+void SegmentTree::setValue(int pos, int newVal) {
+    update(0, 0, n - 1, pos, newVal);
+}
