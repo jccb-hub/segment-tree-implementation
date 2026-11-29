@@ -25,6 +25,38 @@ void commonTests() {
     check(st.sumQuery(1, 3) == 14, "Suma [1, 3] tras actualizar posicion 2");
     check(st.sumQuery(2, 4) == 4, "Suma [2, 4] tras actualizar posicion 2");
     check(st.sumQuery(0, 4) == 8, "Suma total tras actualizar posicion 2");
+    // Casos borde seguridos por IA
+    // Tamano 1 (caso borde minimo no vacio)
+    {
+        ST st(std::vector<int>{42});
+        check(st.sumQuery(0, 0) == 42, "Arreglo de tamano 1: consulta inicial");
+        st.setValue(0, -15);
+        check(st.sumQuery(0, 0) == -15, "Arreglo de tamano 1: actualizacion a negativo");
+    }
+
+    // Tamanos que no son potencia de dos (ramas asimetricas / huecos en arreglo plano)
+    {
+        ST st(std::vector<int>{4, 9, 2, 7, 5, 1});
+        check(st.sumQuery(0, 5) == 28, "Tamano 6: suma completa");
+        check(st.sumQuery(3, 5) == 13, "Tamano 6: subrango [3, 5]");
+        st.setValue(5, 10);
+        check(st.sumQuery(4, 5) == 15, "Tamano 6: actualizar ultima hoja");
+        check(st.sumQuery(0, 5) == 37, "Tamano 6: suma total tras actualizar ultima hoja");
+    }
+
+    // Arreglo vacio, rangos invertidos y posiciones fuera de rango
+    {
+        ST empty_st(std::vector<int>{});
+        check(empty_st.sumQuery(0, 0) == 0, "SegmentTree vacio devuelve 0");
+        empty_st.setValue(0, 50);
+        check(empty_st.sumQuery(0, 0) == 0, "Actualizar SegmentTree vacio no altera resultado");
+
+        ST st(std::vector<int>{5, 10, 15});
+        check(st.sumQuery(2, 1) == 0, "Rango invertido l > r devuelve 0");
+        st.setValue(-1, 100);
+        st.setValue(3, 100);
+        check(st.sumQuery(0, 2) == 30, "Posiciones fuera de rango ignoradas");
+    }
     std::cout << "Pruebas comunes superadas\n";
 }
 

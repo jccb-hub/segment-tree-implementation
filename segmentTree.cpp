@@ -41,9 +41,11 @@ SegmentTree::SegmentTree(std::vector<int> a) {
 }
 
 int SegmentTree::sumQuery(int l, int r) const {
+    if (l > r) return 0;
     return sum(0, 0, n - 1, l, r);
 }
 
 void SegmentTree::setValue(int pos, int newVal) {
+    if (pos < 0 || pos >= n) return;
     update(0, 0, n - 1, pos, newVal);
 }
