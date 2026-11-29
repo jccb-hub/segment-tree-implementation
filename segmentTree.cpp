@@ -15,8 +15,8 @@ void SegmentTree::build(std::vector<int>& a, int v, int tl, int tr) {
     tree[v] = merge(tree[v * 2 + 1], tree[v * 2 + 2]);
 }
 
-int SegmentTree::sum(int v, int tl, int tr, int l, int r) {
-    if (r <= tl || tr <= l) return 0;
+int SegmentTree::sum(int v, int tl, int tr, int l, int r) const {
+    if (r < tl || tr < l) return 0;
     if (l <= tl && tr <= r) return tree[v];
     int tm = (tl + tr) / 2;
     return sum(v * 2 + 1, tl, tm, l, r) + sum(v * 2 + 2, tm + 1, tr, l, r);
