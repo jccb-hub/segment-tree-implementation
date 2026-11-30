@@ -1,22 +1,24 @@
 #ifndef SEGMENT_TREE_H
 #define SEGMENT_TREE_H
 
+#include <cstddef>
 #include <vector>
 
 class SegmentTree {
     private:
-        int n;
-        std::vector<int> tree;
+        std::size_t n;
+        std::vector<long long> tree;
 
-        int merge(int leftVal, int rightVal);
-        void build(std::vector<int>& a, int v, int tl, int tr);
-        int sum(int v, int tl, int tr, int l, int r) const;
-        void update(int v, int tl, int tr, int pos, int newVal);
+        long long merge(long long leftVal, long long rightVal) const;
+        void build(const std::vector<long long>& a, std::size_t v, std::size_t tl, std::size_t tr);
+        long long sum(std::size_t v, std::size_t tl, std::size_t tr, std::size_t l, std::size_t r) const;
+        void update(std::size_t v, std::size_t tl, std::size_t tr, std::size_t pos, long long newVal);
+
     public:
-        SegmentTree(std::vector<int> a);
-        
-        int sumQuery(int l, int r) const;
-        void setValue(int pos, int newVal);
+        SegmentTree(const std::vector<long long>& a);
+
+        long long sumQuery(std::size_t l, std::size_t r) const;
+        void setValue(std::size_t pos, long long newVal);
 };
 
 #endif

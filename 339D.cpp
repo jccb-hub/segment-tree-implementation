@@ -2,36 +2,36 @@
 
 class SegmentTree {
     private:
-        int n;
+        std::size_t n;
         int exp;
-        std::vector<int> tree;
+        std::vector<long long> tree;
 
-        int merge(int leftVal, int rightVal, bool isOr) {
+        long long merge(long long leftVal, long long rightVal, bool isOr) const {
             if (isOr) return leftVal | rightVal;
             else return leftVal ^ rightVal;
         }
-        void build(std::vector<int>& a, int v, int tl, int tr, bool isOr) {
+        void build(const std::vector<long long>& a, std::size_t v, std::size_t tl, std::size_t tr, bool isOr) {
             if (tl == tr) {
                 tree[v] = a[tl];
                 return;
             }
-            int tm = (tl + tr) / 2;
+            std::size_t tm = (tl + tr) / 2;
             build(a, v * 2 + 1, tl, tm, !isOr);
             build(a, v * 2 + 2, tm + 1, tr, !isOr);
             tree[v] = merge(tree[v * 2 + 1], tree[v * 2 + 2], isOr);
         }
-        void update(int v, int tl, int tr, int pos, int newVal, bool isOr) {
+        void update(std::size_t v, std::size_t tl, std::size_t tr, std::size_t pos, long long newVal, bool isOr) {
             if (tl == tr) {
                 tree[v] = newVal;
                 return;
             }
-            int tm = (tl + tr) / 2;
+            std::size_t tm = (tl + tr) / 2;
             if (pos <= tm) update(v * 2 + 1, tl, tm, pos, newVal, !isOr);
             else update(v * 2 + 2, tm + 1, tr, pos, newVal, !isOr);
             tree[v] = merge(tree[v * 2 + 1], tree[v * 2 + 2], isOr);
         }
     public:
-        SegmentTree(std::vector<int> a, int exponent) {
+        SegmentTree(const std::vector<long long>& a, int exponent) {
             n = a.size();
             exp = exponent;
             if (n == 0) return;
@@ -39,12 +39,12 @@ class SegmentTree {
             build(a, 0, 0, n - 1, exp % 2 == 1);
         }
 
-        int query() {
+        long long query() const {
             return tree[0];
         }
 
-        void setValue(int pos, int newVal) {
-            if (pos < 0 || pos >= n) return;
+        void setValue(std::size_t pos, long long newVal) {
+            if (pos >= n) return;
             update(0, 0, n - 1, pos, newVal, exp % 2 == 1);
         }
 };
@@ -52,12 +52,13 @@ class SegmentTree {
 void solve() {
     int n, m;
     std::cin >> n >> m;
-    int sz = (1 << n);
-    std::vector<int> a(sz);
-    for (int i = 0; i < sz; i++) std::cin >> a[i];
+    std::size_t sz = 1ULL << n;
+    std::vector<long long> a(sz);
+    for (std::size_t i = 0; i < sz; i++) std::cin >> a[i];
     SegmentTree st(a, n);
     while (m--) {
-        int p, b;
+        std::size_t p;
+        long long b;
         std::cin >> p >> b;
         st.setValue(p - 1, b);
         std::cout << st.query() << "\n";
